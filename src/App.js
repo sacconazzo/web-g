@@ -4,7 +4,6 @@ import { isMobile } from 'react-device-detect'
 import './App.css'
 import Home from './Home'
 import Private from './Private'
-import Monitor from './Monitor'
 import Battery from './Battery'
 import Camera from './Camera'
 import DailyNotes from './DailyNotes'
@@ -58,10 +57,6 @@ const views = {
     color: '#34558b',
     title: 'sacconazzo',
   },
-  monitor: {
-    color: '#34558b',
-    title: 'System Monitor',
-  },
   battery: {
     color: '#34558b',
     title: 'Battery Monitor',
@@ -98,6 +93,12 @@ const views = {
 
 var auth = localStorage.getItem('auth')
 
+// unknown or removed views (e.g. old #monitor links) fall back to home
+const getView = (hash) => {
+  const view = hash.replace(/[^\w\s]/gi, '')
+  return Object.prototype.hasOwnProperty.call(views, view) ? view : 'home'
+}
+
 function useScrollRestoration() {
   const location = useLocation()
   const [main] = document.getElementsByTagName('main')
@@ -116,13 +117,11 @@ function useScrollRestoration() {
 
 function App() {
   const navigate = useNavigate()
-  const path = window.location.hash
-  var sel = path.replace(/[^\w\s]/gi, '')
-  sel = sel === '' || !sel ? 'home' : sel
+  const sel = getView(window.location.hash)
 
   useScrollRestoration()
 
-  window.onpopstate = () => setView(window.location.hash.replace(/[^\w\s]/gi, '') || 'home')
+  window.onpopstate = () => setView(getView(window.location.hash))
 
   const [view, setView] = useState(sel)
   const [expanded, setState] = useState(!isMobile)
@@ -212,12 +211,6 @@ function App() {
               </NavIcon>
               <NavText>Camera</NavText>
             </NavItem> */}
-            <NavItem eventKey="monitor">
-              <NavIcon>
-                <i className="fa fa-fw fa-tachometer" style={{ fontSize: '1.75em' }} />
-              </NavIcon>
-              <NavText>Sys Monitor</NavText>
-            </NavItem>
             <NavItem eventKey="dailynotes">
               <NavIcon>
                 <i className="fa fa-fw fa fa-calendar" style={{ fontSize: '1.75em' }} />
@@ -259,7 +252,6 @@ function App() {
         </SideNavF>
         <Main expanded={expanded}>
           <Home isVisible={view === 'home'} />
-          <Monitor isVisible={view === 'monitor'} />
           <Battery isVisible={view === 'battery'} />
           {view === 'camera' && <Camera isVisible={true} />}
           <DailyNotes isVisible={view === 'dailynotes'} />
