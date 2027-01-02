@@ -17,7 +17,7 @@ For FTP deploy, create a `.env` file with: `deployUser`, `deployPassword`, `depl
 
 Single-page React 16 app (Create React App) deployed as a PWA at `https://sacconazzo.altervista.org` / `https://app.giona.tech`.
 
-**Routing**: Hash-based navigation (`#home`, `#monitor`, etc.) managed in `App.js`. React Router is used only for the `/battery` standalone route. View switching updates `document.title` and the sidenav highlight.
+**Routing**: Hash-based navigation (`#home`, `#battery`, etc.) managed in `App.js`. React Router is used only for the `/battery` standalone route. View switching updates `document.title` and the sidenav highlight.
 
 **Layout** (`App.js`): Fixed top `Navbar` + collapsible `SideNav` (@trendmicro/react-sidenav) + scrollable `Main` content area + bottom `Navbar`. Sidenav color changes per view via the `views` config object.
 
@@ -25,7 +25,6 @@ Single-page React 16 app (Create React App) deployed as a PWA at `https://saccon
 
 **Views**:
 - `Home` — welcome page with WYSIWYG editor (jodit-react via `Editor.js`) for sending messages to `https://sacconazzo.altervista.org/api/?fn=send-message`
-- `Monitor` — polls `https://api.giona.tech/cpu_load` every 2s for NAS/router stats
 - `Battery` — battery telemetry charts using Recharts; also available standalone at `/battery`
 - `DailyNotes` — calendar/notes feature
 - `Sballot` — Quorum Web3 node interface
